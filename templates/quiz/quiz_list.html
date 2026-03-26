@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4">Available Quizzes</h2>
+    </div>
+    {% for quiz in quizzes %}
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ quiz.title }}</h5>
+                <h6 class="card-subtitle mb-2 text-muted">{{ quiz.category.name }}</h6>
+                <p class="card-text">
+                    <span class="badge bg-secondary">{{ quiz.questions.count }} Questions</span>
+                    <span class="badge bg-info text-dark">{{ quiz.time_limit }} Mins</span>
+                </p>
+                <a href="{% url 'take_quiz' quiz.id %}" class="btn btn-primary w-100">Start Quiz</a>
+            </div>
+            <div class="card-footer text-muted small">
+                Added: {{ quiz.created_at|date:"M d, Y" }}
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center">
+        <p class="text-muted">No quizzes available right now. Please check back later.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

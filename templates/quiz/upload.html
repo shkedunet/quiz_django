@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card mt-5 shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="text-center mb-4">Upload Quiz File</h2>
+                <div class="alert alert-info">
+                    <strong>Instructions:</strong><br>
+                    <strong>CSV Format:</strong> <code>Question, Option 1, Option 2, Option 3, Option 4, Correct Option (1-4)</code><br>
+                    <strong>TXT Format:</strong><br>
+                    <code>Q: Question text</code><br>
+                    <code>A) Option 1</code><br>
+                    <code>...</code><br>
+                    <code>Answer: A</code>
+                </div>
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <div class="d-grid mt-4">
+                        <button class="btn btn-primary" type="submit">Upload and Generate</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
